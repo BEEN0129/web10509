@@ -796,7 +796,7 @@
             if (equippedChar === 'char_hero' && heroWaveCd <= 0) {
                 heroWaveCd = 50.0;
                 heroWaveAnim = 1.0;
-                player.shieldTime = 1.5;
+                player.shieldTime = 6.0;
                 let count = 0;
                 items = items.filter(it => {
                     if (it.type === 'poop') {
@@ -851,7 +851,6 @@
         function spawnGwangalliFirework() {
             const w = canvas.width;
             const seaTop = canvas.height * 0.62;
-            // 0: 현실형 피오니/크로셋, 1: 하트 폭죽, 2: 내려오다 한번 더 터지는 2단 폭죽
             const patternNames = ['realisticPeony', 'heart', 'doubleBurst'];
             const pattern = patternNames[fireworkPatternIndex % patternNames.length];
             fireworkPatternIndex++;
@@ -870,7 +869,6 @@
             const subBursts = [];
 
             if (pattern === 'realisticPeony') {
-                // 현실적인 다중 레이어 피오니 + 내부 글리터 코어
                 const outerCount = 46;
                 for (let i = 0; i < outerCount; i++) {
                     const ang = (Math.PI * 2 * i) / outerCount + (Math.random() - 0.5) * 0.06;
@@ -906,7 +904,6 @@
                     });
                 }
             } else if (pattern === 'heart') {
-                // 파라메트릭 하트 곡선 폭죽 (위쪽이 솟고 아래가 뾰족한 정방향 하트)
                 const heartPoints = 48;
                 const scale = Math.min(w, seaTop) * 0.017;
                 for (let i = 0; i < heartPoints; i++) {
@@ -929,7 +926,6 @@
                     });
                 }
             } else {
-                // 1차 폭발 후 낙하하다가 지정 시점에 2차로 다시 터지는 폭죽
                 const count = 24;
                 for (let i = 0; i < count; i++) {
                     const ang = (Math.PI * 2 * i) / count;
@@ -1205,14 +1201,12 @@
                 }
             }
 
-            // 바깥 은은한 광채
             ctx.globalAlpha = alpha * 0.28;
             ctx.fillStyle = sp.color;
             ctx.beginPath();
             ctx.arc(sp.x, sp.y, sp.size * 2.1, 0, Math.PI * 2);
             ctx.fill();
 
-            // 선명한 불꽃 코어
             ctx.globalAlpha = alpha;
             ctx.fillStyle = flicker > 0.92 ? '#ffffff' : sp.color;
             ctx.beginPath();
@@ -1257,7 +1251,6 @@
                     ctx.fill();
                 }
 
-                // 바다 위 수면 반사광
                 if (alpha > 0.05) {
                     for (let r = 0; r < 4; r++) {
                         const ry = seaTop + 7 + r * 6;
@@ -1292,7 +1285,6 @@
             const sandTop = h * 0.78;
 
             if (equippedTheme === 'theme_sunset') {
-                // 다대포 황금 노을: 대기 산란 + 태양 코어 블룸 + 볼류메트릭 갓레이 + 수면 스페큘러 + 젖은 백사장
                 const prog = Math.min(1, elapsed / 90);
                 const sunX = w * 0.5;
                 const sunY = seaTop * (0.36 + prog * 0.56);
@@ -1305,7 +1297,6 @@
                 ctx.fillStyle = sky;
                 ctx.fillRect(0, 0, w, seaTop);
 
-                // 대기 산란 글로우
                 const halo = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, Math.max(w, h) * 0.55);
                 halo.addColorStop(0, 'rgba(254, 249, 195, 0.75)');
                 halo.addColorStop(0.28, 'rgba(251, 146, 60, 0.36)');
@@ -1314,7 +1305,6 @@
                 ctx.fillStyle = halo;
                 ctx.fillRect(0, 0, w, seaTop);
 
-                // 볼류메트릭 빛내림(갓레이)
                 ctx.save();
                 for (let i = -3; i <= 3; i++) {
                     const spread = i * 26 + Math.sin(elapsed * 0.8 + i) * 6;
@@ -1332,13 +1322,11 @@
                 }
                 ctx.restore();
 
-                // 태양 코어
                 ctx.fillStyle = '#fef9c3';
                 ctx.beginPath();
                 ctx.arc(sunX, sunY, 34, 0, Math.PI * 2);
                 ctx.fill();
 
-                // 역광 구름층
                 ctx.fillStyle = 'rgba(67, 20, 7, 0.42)';
                 for (let c = 0; c < 4; c++) {
                     const cx = ((c * 145 + elapsed * 7) % (w + 140)) - 70;
@@ -1348,7 +1336,6 @@
                     ctx.fill();
                 }
 
-                // 다대포 수면 & 스페큘러 태양길
                 const sea = ctx.createLinearGradient(0, seaTop, 0, sandTop);
                 sea.addColorStop(0, '#9a3412');
                 sea.addColorStop(0.55, '#7c2d12');
@@ -1364,7 +1351,6 @@
                     ctx.fillRect(sunX - halfSpan + Math.sin(elapsed * 3.5 + row * 1.2) * 5, ry, halfSpan * 2, 2.2);
                 }
 
-                // 젖은 백사장 반사광 + 모래사장
                 const sandGrad = ctx.createLinearGradient(0, sandTop, 0, h);
                 sandGrad.addColorStop(0, '#92400e');
                 sandGrad.addColorStop(0.32, '#b45309');
@@ -1387,7 +1373,6 @@
                     ctx.fillRect((i * 97) % w, (i * 53) % (seaTop * 0.7), 2, 2);
                 }
 
-                // 고퀄리티 광안대교
                 const bridgeY = seaTop - 16;
                 const t1 = w * 0.28;
                 const t2 = w * 0.72;
@@ -1445,7 +1430,6 @@
                 ctx.fillStyle = '#334155';
                 ctx.fillRect(0, sandTop, w, h - sandTop);
             } else {
-                // 맑은 해운대 낮 기본 테마
                 const sky = ctx.createLinearGradient(0, 0, 0, seaTop);
                 sky.addColorStop(0, '#0284c7');
                 sky.addColorStop(1, '#bae6fd');
@@ -1467,7 +1451,6 @@
                 ctx.fillRect(0, sandTop, w, h - sandTop);
             }
 
-            // 하얀 파도 거품
             const waveY = Math.sin(elapsed * 3) * 4;
             ctx.fillStyle = 'rgba(255,255,255,0.75)';
             ctx.beginPath();
@@ -1480,7 +1463,6 @@
             ctx.closePath();
             ctx.fill();
 
-            // 배경 갈매기
             ctx.strokeStyle = equippedTheme === 'theme_night' ? '#cbd5e1' : '#ffffff';
             ctx.lineWidth = 2;
             bgGulls.forEach(g => {
@@ -2058,3 +2040,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]
